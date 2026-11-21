@@ -33,10 +33,11 @@
 
     $("#menu").innerHTML = M.sections.map((s) => {
       const sizes = s.sizes ? `<p class="sizes">${s.sizes.map((z) => `<b>${z.k}</b> ${esc(z[lang])}`).join(" · ")}</p>` : "";
+      const sub = s.sub ? `<p class="sizes">${esc(s.sub[lang])}</p>` : "";
       const flat = s.flat ? `<p class="sizes"><b>${s.flat.k}</b> ${esc(s.flat[lang])} · <span class="flatp">${M.currency}${s.flat.price.toFixed(2)}</span></p>` : "";
       return `
       <section id="${s.id}" class="sec c-${s.color}${s.sizes || s.flat ? " drinks" : ""}">
-        <h2><span>${esc(s.name[lang])}</span>${squiggle}</h2>${sizes}${flat}
+        <h2><span>${esc(s.name[lang])}</span>${squiggle}</h2>${sub}${sizes}${flat}
         <div class="items">
           ${s.items.map((it) => `
             <article class="dish${it.img ? "" : " noimg"}">
