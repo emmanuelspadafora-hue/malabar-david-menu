@@ -14,6 +14,9 @@
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const price = (p) => (p == null ? "" : `<span class="price">${M.currency}${Number(p).toFixed(2)}</span>`);
+  // Bebidas con dos tamaños: S/M o M/L; null = no se vende en ese tamaño
+  const prices = (ps, sizes) => `<span class="price two">${ps.map((p, i) => p == null ? "" :
+    `<span><small>${sizes[i].k}</small> ${M.currency}${p.toFixed(2)}</span>`).join("")}</span>`;
   const squiggle = `<svg class="squiggle" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6c6-6 12-6 18 0s12 6 18 0 12-6 18 0 12 6 18 0 12-6 18 0 12 6 18 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`;
 
   function render() {
@@ -28,22 +31,25 @@
     $("#tabs").innerHTML = M.sections.map((s) =>
       `<a href="#${s.id}" class="tab c-${s.color}" data-id="${s.id}">${esc(s.name[lang])}</a>`).join("");
 
-    $("#menu").innerHTML = M.sections.map((s) => `
-      <section id="${s.id}" class="sec c-${s.color}">
-        <h2><span>${esc(s.name[lang])}</span>${squiggle}</h2>
+    $("#menu").innerHTML = M.sections.map((s) => {
+      const sizes = s.sizes ? `<p class="sizes">${s.sizes.map((z) => `<b>${z.k}</b> ${esc(z[lang])}`).join(" · ")}</p>` : "";
+      const flat = s.flat ? `<p class="sizes"><b>${s.flat.k}</b> ${esc(s.flat[lang])} · <span class="flatp">${M.currency}${s.flat.price.toFixed(2)}</span></p>` : "";
+      return `
+      <section id="${s.id}" class="sec c-${s.color}${s.sizes || s.flat ? " drinks" : ""}">
+        <h2><span>${esc(s.name[lang])}</span>${squiggle}</h2>${sizes}${flat}
         <div class="items">
           ${s.items.map((it) => `
-            <article class="dish">
-              <button class="ph" data-img="${it.img}" aria-label="${esc(it.name[lang])}">
+            <article class="dish${it.img ? "" : " noimg"}">
+              ${it.img ? `<button class="ph" data-img="${it.img}" aria-label="${esc(it.name[lang])}">
                 <img src="img/${it.img}.jpg" alt="${esc(it.name[lang])}" loading="lazy" width="400" height="300">
-              </button>
+              </button>` : ""}
               <div class="txt">
-                <div class="row"><h3>${esc(it.name[lang])}</h3>${price(it.price)}</div>
+                <div class="row"><h3>${esc(it.name[lang])}</h3>${it.prices ? prices(it.prices, s.sizes) : price(it.price)}</div>
                 <p>${esc(it.desc[lang])}</p>
               </div>
             </article>`).join("")}
-        </div>
-      </section>`).join("");
+        </div>${s.note ? `<p class="note">${esc(s.note[lang])}</p>` : ""}
+      </section>`; }).join("");
     spy();
   }
 

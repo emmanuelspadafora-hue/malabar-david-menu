@@ -74,6 +74,18 @@
   .price { font: 600 17px "Fredoka", sans-serif; white-space: nowrap; }
   .txt p { color: var(--muted); margin-top: 4px; font-size: 14.5px; }
 
+  /* Bebidas: fotos verticales, dos tamaños, filas sin foto */
+  .sizes { color: var(--muted); font-size: 13.5px; margin: -2px 0 2px 17px; }
+  .sizes b { font: 600 13px "Fredoka", sans-serif; color: var(--text); }
+  .sizes .flatp { font: 600 15px "Fredoka", sans-serif; color: var(--text); }
+  .drinks .dish { grid-template-columns: 84px 1fr; }
+  .drinks .ph { aspect-ratio: 3 / 4; }
+  @media (min-width: 680px) { .drinks .dish { grid-template-columns: 120px 1fr; } .drinks .ph { aspect-ratio: 3 / 4; } }
+  .dish.noimg { grid-template-columns: 1fr; padding: 12px 0; }
+  .price.two { display: flex; gap: 12px; }
+  .price.two small { font: 600 11px "Fredoka", sans-serif; color: var(--muted); margin-right: 1px; }
+  .note { color: var(--muted); font-size: 13.5px; padding: 14px 0 0 17px; border-top: 1px dashed var(--line); margin-top: 6px; }
+
   footer { background: var(--ink); color: #cfc9bd; text-align: center; padding: 30px 16px 44px; }
   footer img { width: 72px; height: auto; display: block; margin: 0 auto 12px; }
   footer a { color: #fff; text-decoration: none; font: 600 16px "Fredoka", sans-serif; }
