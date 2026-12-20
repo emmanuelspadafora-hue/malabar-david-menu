@@ -69,8 +69,8 @@ window.MENU = {
           desc: { es: "Croissant de mantequilla relleno de omelet, jamón, tomate, lechuga y mozzarella fundida, acompañado de salsa de desayuno.",
                   en: "Butter croissant filled with omelet, ham, tomato, lettuce and melted mozzarella, served with breakfast sauce." } },
         { img: "croissant-italiano", price: 5.95, name: { es: "Croissant Italiano", en: "Italian Croissant" },
-          desc: { es: "Croissant de mantequilla con jamón de pollo, pepperoni, tomate, mozzarella rallada y pesto.",
-                  en: "Butter croissant with chicken ham, pepperoni, tomato, shredded mozzarella and pesto." } }
+          desc: { es: "Croissant de mantequilla con jamón de cerdo, pepperoni, tomate, mozzarella rallada y pesto.",
+                  en: "Butter croissant with ham, pepperoni, tomato, shredded mozzarella and pesto." } }
       ]
     },
     {
@@ -78,8 +78,8 @@ window.MENU = {
       name: { es: "Sandwiches & Burgers", en: "Sandwiches & Burgers" },
       items: [
         { img: "chicken-wrap", price: 7.50, name: { es: "Crunchy Chicken Wrap", en: "Crunchy Chicken Wrap" },
-          desc: { es: "Wrap tostado relleno de pollo crispy, lechuga fresca, tomate y salsa de la casa, acompañado de papas fritas sazonadas.",
-                  en: "Toasted wrap filled with crispy chicken, fresh lettuce, tomato and house sauce, served with seasoned fries." } },
+          desc: { es: "Wrap tostado relleno de pollo a la plancha o crispy, lechuga fresca, tomate y salsa de ajo, acompañado de papas fritas sazonadas.",
+                  en: "Toasted wrap filled with grilled or crispy chicken, fresh lettuce, tomato and garlic sauce, served with seasoned fries." } },
         { img: "house-burger", price: 9.50, name: { es: "Malabar House Burger", en: "Malabar House Burger" },
           desc: { es: "Combinación de carne de res 100% Angus y cerdo, queso, cebolla caramelizada, tomate, lechuga y salsa de la casa, acompañada de papas fritas sazonadas.",
                   en: "Blend of 100% Angus beef and pork, cheese, caramelized onion, tomato, lettuce and house sauce, served with seasoned fries." } },
