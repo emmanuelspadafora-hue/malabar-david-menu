@@ -56,8 +56,8 @@ window.MENU = {
       name: { es: "Tostadas & Croissants", en: "Toasts & Croissants" },
       items: [
         { img: "loaded-avocado", price: 7.50, name: { es: "Loaded Avocado Toast", en: "Loaded Avocado Toast" },
-          desc: { es: "Pan de masa madre tostado con aguacate, mozzarella gratinada, tomate cherry, cebolla morada encurtida, huevo y verdes frescos.",
-                  en: "Toasted sourdough with avocado, melted mozzarella, cherry tomatoes, pickled red onion, egg and fresh greens." } },
+          desc: { es: "Pan de masa madre tostado con aguacate, mozzarella gratinada, tomate cherry, cebolla morada encurtida, huevo y verdes frescos. Extra de pollo a la plancha +$2.50.",
+                  en: "Toasted sourdough with avocado, melted mozzarella, cherry tomatoes, pickled red onion, egg and fresh greens. Add grilled chicken +$2.50." } },
         { img: "mediterranea", price: 7.50, name: { es: "Tostada Mediterránea", en: "Mediterranean Toast" },
           desc: { es: "Masa madre tostada con pollo a la plancha, mozzarella gratinada, hongos, tomate cherry y albahaca fresca.",
                   en: "Toasted sourdough with grilled chicken, melted mozzarella, mushrooms, cherry tomatoes and fresh basil." } },
